@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Counter</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        #text {
+            font-size: 16px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 id="text">Click the button</h2>
+
+    <button id="clickBtn">Increase Counter</button>
+    <button id="sizeBtn">Increase Text Size</button>
+    <button id="resetBtn">Reset Counter</button>
+    <button type="button"onclick="myFunction()">Set background color</button>
+
+    <p>Total Clicks: <span id="count">0</span></p>
+
+    <script>
+
+        let counter = 0;
+        let currentSize = 16;
+
+        let  clickBtn = document.getElementById("clickBtn");
+        let sizeBtn = document.getElementById("sizeBtn");
+        let resetBtn = document.getElementById("resetBtn");
+        let bgBtn = document.getElementById("bgBtn");
+
+        let countDisplay = document.getElementById("count");
+        let text = document.getElementById("text");
+
+       
+        clickBtn.addEventListener("click", function() {
+            counter++;
+            countDisplay.innerText = counter;
+        });
+
+        
+        sizeBtn.addEventListener("click", function() {
+            currentSize += 2;
+            text.style.fontSize = currentSize + "px";
+        });
+
+        
+        resetBtn.addEventListener("click", function() {
+            counter = 0;
+            countDisplay.innerText = counter;
+        });
+
+        
+        bgBtn.addEventListener("click", function() {
+        document.body.style.backgroundcolor = "blue";
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundRepeat = "no-repeat";
+            
+        });
+function myFunction() {
+
+    document.body.style.backgroundColor = "blue"
+}
+    </script>
+
+</body>
+</html>
